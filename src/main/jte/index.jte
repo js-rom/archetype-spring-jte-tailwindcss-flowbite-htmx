@@ -1,3 +1,5 @@
+@import com.jsrom.modern_spring_fullstack_archetype.HomeService
+@param HomeService homeService
 <!DOCTYPE HTML>
 <html
         lang="en"
@@ -7,10 +9,11 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <link rel="stylesheet" href="/main.css">
     <script src="/js/flowbite.min.js"></script>
+    <script src="/js/htmx.min.js"></script>
 </head>
 <body class="bg-gray-100 p-10">
 
-<h1 class="text-3xl font-bold mb-5">Hello Flowbite + Spring + JTE</h1>
+<h1 class="text-3xl font-bold mb-5">Spring + JTE + Tailwindcss + Flowbite + Htmx</h1>
 
 <!-- Botón que abre modal -->
 <button data-modal-target="defaultModal" data-modal-toggle="defaultModal"
@@ -29,6 +32,16 @@
         </button>
     </div>
 </div>
+
+@template.current-Time(homeService = homeService)
+
+<button 
+hx-get="/current-time" 
+hx-target="#current-time"
+hx-swap="outerHTML"
+class="mt-5 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">
+    Obtener hora actual
+</button>
 
 </body>
 </html>

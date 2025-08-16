@@ -14,5 +14,8 @@
     "tailwindcss": "^3.4.5"
   },
   "keywords": [],
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "htmx.org": "^2.0.6"
+  }
 }
